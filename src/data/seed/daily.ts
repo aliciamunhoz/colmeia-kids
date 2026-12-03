@@ -16,23 +16,25 @@ export const attendance: Attendance[] = [
   { id: 'att_8', childId: 'c_tomas', date: '2026-09-24', checkIn: { time: '08:35', byName: 'Ana Ferreira (mother)', method: 'qr' }, checkOut: { time: '17:10', byName: 'Paulo Ferreira (father)', method: 'qr' } },
 ];
 
+const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=70`;
+
 // Diário do Tomás — ecrã "04 Diary" (sexta, 25) e variantes de segunda a quinta.
 export const records: DailyRecord[] = [
-  { id: 'rec_1', childId: 'c_tomas', date: '2026-09-25', time: '09:15', createdBy: 'u_sofia', type: 'meal', meal: 'breakfast', description: 'Milk and oat porridge', rating: 'excellent', photos: [] },
-  { id: 'rec_2', childId: 'c_tomas', date: '2026-09-25', time: '11:45', createdBy: 'u_sofia', type: 'hygiene', description: 'Nappy change · hand washing', rating: 'excellent', photos: [] },
-  { id: 'rec_3', childId: 'c_tomas', date: '2026-09-25', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Vegetable soup, rice with fish, fruit', rating: 'excellent', photos: [] },
-  { id: 'rec_4', childId: 'c_tomas', date: '2026-09-25', time: '12:50', createdBy: 'u_sofia', type: 'sleep', start: '12:50', end: '14:15', note: 'fell asleep easily', rating: 'excellent', photos: [] },
+  { id: 'rec_1', childId: 'c_tomas', date: '2026-09-25', time: '09:15', createdBy: 'u_sofia', type: 'meal', meal: 'breakfast', description: 'Milk and oat porridge', rating: 'excellent', photos: [unsplash('1555078604-b2379f0e964a')] },
+  { id: 'rec_2', childId: 'c_tomas', date: '2026-09-25', time: '11:45', createdBy: 'u_sofia', type: 'hygiene', description: 'Nappy change · hand washing', rating: 'excellent', photos: [unsplash('1580377968103-84cadc052dc7')] },
+  { id: 'rec_3', childId: 'c_tomas', date: '2026-09-25', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Vegetable soup, rice with fish, fruit', rating: 'excellent', photos: [unsplash('1781332152789-2165582fddb6'), unsplash('1760267982929-b038bf9b82e0')] },
+  { id: 'rec_4', childId: 'c_tomas', date: '2026-09-25', time: '12:50', createdBy: 'u_sofia', type: 'sleep', start: '12:50', end: '14:15', note: 'fell asleep easily', rating: 'excellent', photos: [unsplash('1672928499632-1d040212e3f4'), unsplash('1545220593-2afe593832c9')] },
   { id: 'rec_5', childId: 'c_tomas', date: '2026-09-25', time: '15:10', createdBy: 'u_sofia', type: 'hygiene', description: 'Nappy change', rating: 'good', photos: [] },
-  { id: 'rec_6', childId: 'c_tomas', date: '2026-09-25', time: '15:30', createdBy: 'u_sofia', type: 'meal', meal: 'snack', description: 'Yoghurt and bread', rating: 'fair', photos: [] },
+  { id: 'rec_6', childId: 'c_tomas', date: '2026-09-25', time: '15:30', createdBy: 'u_sofia', type: 'meal', meal: 'snack', description: 'Yoghurt and bread', rating: 'fair', photos: [unsplash('1760267978902-b34c1cc0c0af')] },
   // Home: "Hygiene · 4 records · Last at 15:10"
-  { id: 'rec_7', childId: 'c_tomas', date: '2026-09-25', time: '09:40', createdBy: 'u_sofia', type: 'hygiene', description: 'Hand washing', rating: 'good', photos: [] },
+  { id: 'rec_7', childId: 'c_tomas', date: '2026-09-25', time: '09:40', createdBy: 'u_sofia', type: 'hygiene', description: 'Hand washing', rating: 'good', photos: [unsplash('1584402710722-32f7be5bc98e')] },
   { id: 'rec_8', childId: 'c_tomas', date: '2026-09-25', time: '14:30', createdBy: 'u_sofia', type: 'hygiene', description: 'Nappy change', rating: 'excellent', photos: [] },
   { id: 'rec_9', childId: 'c_tomas', date: '2026-09-25', time: '16:00', createdBy: 'u_sofia', type: 'mood', mood: 'happy', behaviour: 'engaged', wellbeing: 'well', note: 'Played a lot outside' },
   { id: 'rec_10', childId: 'c_tomas', date: '2026-09-25', time: '16:05', createdBy: 'u_sofia', type: 'note', text: 'He was all smiles and played a lot with Leonor.' },
   // Dias anteriores
   { id: 'rec_11', childId: 'c_tomas', date: '2026-09-24', time: '10:20', createdBy: 'u_sofia', type: 'incident', kind: 'fall', description: 'Tripped in the playground and hit his knee on the ground.', notes: 'Ice applied. He was fine and went back to playing.' },
-  { id: 'rec_12', childId: 'c_tomas', date: '2026-09-24', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Chicken soup, pasta, pear', rating: 'good', photos: [] },
-  { id: 'rec_13', childId: 'c_tomas', date: '2026-09-24', time: '12:45', createdBy: 'u_sofia', type: 'sleep', start: '12:45', end: '14:30', rating: 'fair', photos: [] },
+  { id: 'rec_12', childId: 'c_tomas', date: '2026-09-24', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Chicken soup, pasta, pear', rating: 'good', photos: [unsplash('1678089664616-cf44bf88b6c5')] },
+  { id: 'rec_13', childId: 'c_tomas', date: '2026-09-24', time: '12:45', createdBy: 'u_sofia', type: 'sleep', start: '12:45', end: '14:30', rating: 'fair', photos: [unsplash('1675648577009-c7058e061395')] },
   { id: 'rec_14', childId: 'c_tomas', date: '2026-09-23', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Fish, potatoes and broccoli', rating: 'fair', photos: [] },
   { id: 'rec_15', childId: 'c_tomas', date: '2026-09-22', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Lentil soup, rice with turkey', rating: 'excellent', photos: [] },
   { id: 'rec_16', childId: 'c_tomas', date: '2026-09-21', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Pumpkin soup, omelette', rating: 'poor', photos: [] },
@@ -42,8 +44,6 @@ export const records: DailyRecord[] = [
 ];
 
 // Ecrãs "05 Activities" e "05.1 Activity – Finger painting".
-const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=70`;
-
 export const activities: Activity[] = [
   {
     id: 'act_finger', roomId: 'r_bees', educatorId: 'u_sofia', date: '2026-09-25', time: '10:30',
