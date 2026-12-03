@@ -39,11 +39,11 @@ export type NewRecord = DistributiveOmit<DailyRecord, 'id' | 'date' | 'time'> & 
 // Funções que os ecrãs chamam. Criam ids/horas e despacham a ação para o reducer.
 function createActions(dispatch: React.Dispatch<Parameters<typeof dataReducer>[1]>) {
   return {
-    checkIn: (childId: ID, byName: string, method: 'qr' | 'manual' = 'manual') =>
-      dispatch({ type: 'CHECK_IN', id: createId('att'), childId, date: TODAY, presence: { time: nowTime(), byName, method } }),
+    checkIn: (childId: ID, byName: string, method: 'qr' | 'manual' = 'manual', byId?: ID) =>
+      dispatch({ type: 'CHECK_IN', id: createId('att'), childId, date: TODAY, presence: { time: nowTime(), byName, byId, method } }),
 
-    checkOut: (childId: ID, byName: string, method: 'qr' | 'manual' = 'manual') =>
-      dispatch({ type: 'CHECK_OUT', childId, date: TODAY, presence: { time: nowTime(), byName, method } }),
+    checkOut: (childId: ID, byName: string, method: 'qr' | 'manual' = 'manual', byId?: ID) =>
+      dispatch({ type: 'CHECK_OUT', childId, date: TODAY, presence: { time: nowTime(), byName, byId, method } }),
 
     addRecord: (record: NewRecord) =>
       dispatch({

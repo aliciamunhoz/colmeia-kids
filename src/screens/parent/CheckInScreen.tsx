@@ -1,97 +1,134 @@
-import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Linking, StyleSheet, View } from 'react-native';
+import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
 
-import { AppText, Button, Card, ChildSwitcher, Icon, IconTile, Screen, ScreenHeader, SegmentedControl } from '@/components';
+import { AppText, Button, Card, ChildSwitcher, Icon, IconTile, Screen, ScreenHeader } from '@/components';
 import { useCurrentUser } from '@/context/AuthContext';
-import { getAttendance, getAttendanceStatus, useData } from '@/data';
+import { decideQrCheckIn, getAttendance, nowTime, useData } from '@/data';
 import { colors, radius, spacing } from '@/theme';
 import { firstName, useSelectedChild } from './SelectedChildContext';
 
-type Mode = 'checkin' | 'checkout';
+type ScanResult = { ok: boolean; title: string; detail: string };
+
+const errorMessages = {
+  invalid: { title: 'Unknown QR code', detail: 'This is not the Colmeia Kids check-in code. Scan the code at the entrance.' },
+  wrongDaycare: { title: 'Wrong daycare', detail: "This code belongs to another daycare. Scan the code at your child's daycare." },
+  alreadyDone: { title: 'Already recorded', detail: 'Check-in and check-out have already been recorded today.' },
+} as const;
 
 export function CheckInScreen() {
   const { data, actions } = useData();
   const { user } = useCurrentUser();
-  const { childrenList, child, selectChild } = useSelectedChild();
+  const { childrenList, child, room, selectChild } = useSelectedChild();
+  const [permission, requestPermission] = useCameraPermissions();
+  const [result, setResult] = useState<ScanResult | null>(null);
+  const processing = useRef(false);
 
-  const status = getAttendanceStatus(data, child.id);
+  useEffect(() => {
+    setResult(null);
+    processing.current = false;
+  }, [child.id]);
+
   const attendance = getAttendance(data, child.id);
-  const [mode, setMode] = useState<Mode>(status === 'present' ? 'checkout' : 'checkin');
-  useEffect(() => setMode(status === 'present' ? 'checkout' : 'checkin'), [child.id, status]);
-
   const relation = child.authorisedPickups.find((p) => p.name === user.name)?.relation.toLowerCase() ?? 'guardian';
   const byName = `${user.name} (${relation})`;
 
-  const canAct = (mode === 'checkin' && status === 'expected') || (mode === 'checkout' && status === 'present');
-  const scan = () => {
-    if (!canAct) return;
-    if (mode === 'checkin') actions.checkIn(child.id, byName, 'qr');
-    else actions.checkOut(child.id, byName, 'qr');
+  const onScanned = ({ data: text }: BarcodeScanningResult) => {
+    if (processing.current) return;
+    processing.current = true;
+
+    const decision = decideQrCheckIn(text, room?.daycareId, getAttendance(data, child.id));
+    if (!decision.ok) {
+      setResult({ ok: false, ...errorMessages[decision.reason] });
+      return;
+    }
+
+    const time = nowTime();
+    if (decision.action === 'checkIn') actions.checkIn(child.id, byName, 'qr', user.id);
+    else actions.checkOut(child.id, byName, 'qr', user.id);
+
+    const label = decision.action === 'checkIn' ? 'Check-in' : 'Check-out';
+    setResult({
+      ok: true,
+      title: `${label} recorded at ${time} · ${firstName(user.name)}`,
+      detail: decision.action === 'checkIn' ? `${firstName(child.name)} is now at the daycare.` : `${firstName(child.name)} has left the daycare.`,
+    });
   };
 
-  let card: { done: boolean; title: string; detail: string };
-  if (mode === 'checkin') {
-    card = attendance?.checkIn
-      ? { done: true, title: "Today's check-in already recorded", detail: `${attendance.checkIn.time} · by ${attendance.checkIn.byName}` }
-      : { done: false, title: `Ready to check in ${firstName(child.name)}`, detail: 'Tap the scanner to read the QR code at the entrance.' };
-  } else {
-    card = attendance?.checkOut
-      ? { done: true, title: "Today's check-out already recorded", detail: `${attendance.checkOut.time} · by ${attendance.checkOut.byName}` }
-      : status === 'present'
-        ? { done: false, title: `Ready to check out ${firstName(child.name)}`, detail: 'Tap the scanner to read the QR code at the entrance.' }
-        : { done: false, title: 'No check-in today', detail: 'Check-out is only possible after the check-in.' };
-  }
+  const scanAgain = () => {
+    setResult(null);
+    processing.current = false;
+  };
+
+  const today = attendance?.checkOut
+    ? { icon: 'check' as const, tone: 'green' as const, title: 'Done for today', detail: `In ${attendance.checkIn?.time} · Out ${attendance.checkOut.time}` }
+    : attendance?.checkIn
+      ? { icon: 'logout' as const, tone: 'blue' as const, title: 'Next scan: check-out', detail: `Checked in at ${attendance.checkIn.time} by ${attendance.checkIn.byName}` }
+      : { icon: 'login' as const, tone: 'honey' as const, title: 'Next scan: check-in', detail: `${firstName(child.name)} has not arrived yet today.` };
 
   return (
     <Screen header={<ScreenHeader title="Check-in / Check-out" subtitle="Scan the QR code at the daycare entrance" />}>
       <ChildSwitcher items={childrenList} selectedId={child.id} onSelect={selectChild} />
 
-      <Pressable
-        onPress={scan}
-        disabled={!canAct}
-        accessibilityRole="button"
-        accessibilityLabel={`Simulate QR scan for ${mode === 'checkin' ? 'check-in' : 'check-out'}`}
-        style={({ pressed }) => [styles.scanner, pressed && { opacity: 0.9 }]}
-      >
-        <View style={styles.frame}>
-          <View style={styles.qr}>
-            <Icon name="qr" size={150} color={colors.primary} />
+      <View style={styles.scanner}>
+        {result ? (
+          <View style={styles.message}>
+            <IconTile icon={result.ok ? 'check' : 'alert'} tone={result.ok ? 'green' : 'red'} size={64} />
+            <AppText variant="highlight" color="textOnPrimary" style={styles.center}>{result.title}</AppText>
+            <AppText color="textOnPrimary" style={styles.center}>{result.detail}</AppText>
+            <View style={styles.action}>
+              <Button title="Scan again" icon="qr" variant="accent" onPress={scanAgain} />
+            </View>
           </View>
-          <View style={styles.scanLine} />
-        </View>
-        <AppText variant="label" color="textOnPrimary">
-          {canAct ? 'Tap to simulate the scan' : 'Point the camera at the code'}
-        </AppText>
-      </Pressable>
-
-      <SegmentedControl
-        value={mode}
-        onChange={setMode}
-        options={[
-          { value: 'checkin', label: 'Check-in' },
-          { value: 'checkout', label: 'Check-out' },
-        ]}
-      />
+        ) : !permission ? (
+          <View style={styles.message}>
+            <AppText color="textOnPrimary">Loading camera…</AppText>
+          </View>
+        ) : !permission.granted ? (
+          <View style={styles.message}>
+            <Icon name="camera" size={48} color={colors.accent} />
+            <AppText variant="bodyStrong" color="textOnPrimary" style={styles.center}>Camera access is needed</AppText>
+            <AppText color="textOnPrimary" style={styles.center}>
+              {permission.canAskAgain
+                ? 'Allow the camera to scan the QR code at the entrance.'
+                : 'Camera access was denied. Turn it on in your phone settings.'}
+            </AppText>
+            <View style={styles.action}>
+              <Button
+                title={permission.canAskAgain ? 'Allow camera' : 'Open settings'}
+                icon="camera"
+                variant="accent"
+                onPress={permission.canAskAgain ? requestPermission : () => Linking.openSettings()}
+              />
+            </View>
+          </View>
+        ) : (
+          <>
+            <CameraView
+              style={StyleSheet.absoluteFill}
+              facing="back"
+              barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
+              onBarcodeScanned={onScanned}
+            />
+            <View style={styles.overlay} pointerEvents="none">
+              <View style={styles.frame} />
+              <AppText variant="label" color="textOnPrimary" style={styles.hint}>Point the camera at the code</AppText>
+            </View>
+          </>
+        )}
+      </View>
 
       <Card>
         <View style={styles.cardRow}>
-          <IconTile icon={card.done ? 'check' : 'clock'} tone={card.done ? 'green' : 'honey'} size={40} />
+          <IconTile icon={today.icon} tone={today.tone} size={40} />
           <View style={styles.flex}>
-            <AppText variant="bodyStrong">{card.title}</AppText>
-            <AppText variant="small" color="textSecondary">{card.detail}</AppText>
+            <AppText variant="bodyStrong">{today.title}</AppText>
+            <AppText variant="small" color="textSecondary">{today.detail}</AppText>
           </View>
         </View>
         <AppText variant="caption" color="textSecondary">
-          Only one check-in and one check-out per day. The check-out is recorded with the time and the guardian who made it.
+          Only one check-in and one check-out per day. Each scan is recorded with the time and the guardian who made it.
         </AppText>
-        {canAct && (
-          <Button
-            title={mode === 'checkin' ? 'Confirm check-in' : 'Confirm check-out'}
-            icon={mode === 'checkin' ? 'login' : 'logout'}
-            fullWidth
-            onPress={scan}
-          />
-        )}
       </Card>
     </Screen>
   );
@@ -99,15 +136,17 @@ export function CheckInScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  center: { textAlign: 'center' },
   scanner: {
-    backgroundColor: colors.primary,
+    height: 340,
     borderRadius: radius.xl,
-    paddingVertical: spacing.xl,
-    alignItems: 'center',
-    gap: spacing.sm,
+    overflow: 'hidden',
+    backgroundColor: colors.primary,
   },
-  frame: { padding: spacing.xs, borderWidth: 4, borderColor: colors.accent, borderRadius: radius.lg },
-  qr: { backgroundColor: colors.surface, borderRadius: radius.md, padding: spacing.md },
-  scanLine: { position: 'absolute', left: -12, right: -12, top: '50%', height: 2, backgroundColor: colors.accent },
+  action: { alignSelf: 'center' },
+  message: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.sm, padding: spacing.lg },
+  overlay: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
+  frame: { width: 220, height: 220, borderWidth: 4, borderColor: colors.accent, borderRadius: radius.lg },
+  hint: { paddingHorizontal: spacing.sm, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: 'rgba(24, 35, 90, 0.6)' },
   cardRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 });

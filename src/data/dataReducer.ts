@@ -15,6 +15,7 @@ import type {
   Milestone,
   Payment,
   PortfolioItem,
+  Presence,
   Room,
   Time,
   User,
@@ -39,7 +40,6 @@ export type AppData = {
   invoices: Invoice[];
 };
 
-type Presence = { time: Time; byName: string; method: 'qr' | 'manual' };
 
 export type DataAction =
   | { type: 'HYDRATE'; data: AppData } // carregar o que estava guardado

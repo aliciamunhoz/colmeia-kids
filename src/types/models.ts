@@ -81,12 +81,14 @@ export type Child = {
 
 // ---------- Dia a dia ----------
 
+export type Presence = { time: Time; byName: string; byId?: ID; method: 'qr' | 'manual' };
+
 export type Attendance = {
   id: ID;
   childId: ID;
   date: ISODate;
-  checkIn?: { time: Time; byName: string; method: 'qr' | 'manual' };
-  checkOut?: { time: Time; byName: string; method: 'qr' | 'manual' };
+  checkIn?: Presence;
+  checkOut?: Presence;
   absence?: { reason: string };
   parentsNotifiedAt?: ISODateTime;
 };

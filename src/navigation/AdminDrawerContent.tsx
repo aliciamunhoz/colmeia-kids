@@ -13,6 +13,7 @@ const menu: Record<keyof AdminDrawerParamList, { label: string; icon: IconName }
   Children: { label: 'Children', icon: 'heart' },
   Rooms: { label: 'Rooms', icon: 'door' },
   CheckIns: { label: 'Check-ins and check-outs', icon: 'qr' },
+  DoorQr: { label: 'Door QR code', icon: 'qr' },
   MonthlyFees: { label: 'Monthly fees', icon: 'euro' },
   Invoices: { label: 'Invoices and payments', icon: 'file' },
   Announcements: { label: 'Announcements', icon: 'megaphone' },

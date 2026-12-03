@@ -118,6 +118,7 @@ export type AdminDrawerParamList = {
   Children: undefined;
   Rooms: undefined;
   CheckIns: undefined;
+  DoorQr: undefined;
   MonthlyFees: undefined;
   Invoices: undefined;
   Announcements: undefined;

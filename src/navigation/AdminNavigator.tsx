@@ -9,6 +9,7 @@ import { ChildFormScreen } from '@/screens/admin/ChildFormScreen';
 import { ChildrenScreen } from '@/screens/admin/ChildrenScreen';
 import { DashboardScreen } from '@/screens/admin/DashboardScreen';
 import { DoneScreen } from '@/screens/admin/DoneScreen';
+import { DoorQrScreen } from '@/screens/admin/DoorQrScreen';
 import { InvoiceDetailsScreen } from '@/screens/admin/InvoiceDetailsScreen';
 import { InvoicesScreen } from '@/screens/admin/InvoicesScreen';
 import { MonthlyFeesScreen } from '@/screens/admin/MonthlyFeesScreen';
@@ -44,6 +45,7 @@ function AdminDrawer() {
       <Drawer.Screen name="Children" component={ChildrenScreen} />
       <Drawer.Screen name="Rooms" component={RoomsScreen} />
       <Drawer.Screen name="CheckIns" component={CheckInsScreen} />
+      <Drawer.Screen name="DoorQr" component={DoorQrScreen} />
       <Drawer.Screen name="MonthlyFees" component={MonthlyFeesScreen} />
       <Drawer.Screen name="Invoices" component={InvoicesScreen} />
       <Drawer.Screen name="Announcements" component={AnnouncementsScreen} />
