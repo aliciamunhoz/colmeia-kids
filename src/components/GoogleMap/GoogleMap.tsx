@@ -4,9 +4,6 @@ import { WebView } from 'react-native-webview';
 import { colors } from '@/theme';
 import { googleMapEmbedUrl, type GoogleMapProps } from './googleMapUrl';
 
-// On Android, opening maps.google.com directly in a WebView redirects to an
-// intent:// link (to open the Google Maps app) and the page fails to load.
-// Loading the embed inside an iframe keeps the map in the app.
 const mapHtml = (src: string) => `<!doctype html>
 <html>
   <head>
