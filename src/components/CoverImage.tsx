@@ -1,4 +1,5 @@
-import { StyleSheet, View, type DimensionValue } from 'react-native';
+import { useState } from 'react';
+import { Image, StyleSheet, View, type DimensionValue } from 'react-native';
 
 import { colors, radius, spacing, tones } from '@/theme';
 import type { Cover } from '@/types/models';
@@ -16,9 +17,21 @@ type CoverImageProps = {
 
 export function CoverImage({ cover, height = 140, width = '100%', iconSize = 56, badge, rounded = radius.md }: CoverImageProps) {
   const t = tones[cover.tone];
+  const [failedUri, setFailedUri] = useState<string | null>(null);
+  const showPhoto = !!cover.uri && failedUri !== cover.uri;
+
   return (
     <View style={[styles.cover, { height, width, borderRadius: rounded, backgroundColor: t.background }]} accessibilityRole="image">
-      <Icon name={cover.icon} size={iconSize} color={t.foreground} />
+      {showPhoto ? (
+        <Image
+          source={{ uri: cover.uri }}
+          style={StyleSheet.absoluteFill}
+          resizeMode="cover"
+          onError={() => setFailedUri(cover.uri ?? null)}
+        />
+      ) : (
+        <Icon name={cover.icon} size={iconSize} color={t.foreground} />
+      )}
       {badge && (
         <View style={styles.badge}>
           <AppText variant="caption" color="textOnPrimary" style={styles.badgeText}>{badge}</AppText>
@@ -29,7 +42,7 @@ export function CoverImage({ cover, height = 140, width = '100%', iconSize = 56,
 }
 
 const styles = StyleSheet.create({
-  cover: { alignItems: 'center', justifyContent: 'center' },
+  cover: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   badge: {
     position: 'absolute',
     left: spacing.xs,

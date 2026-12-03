@@ -7,7 +7,7 @@ export type ISODate = string;
 export type Time = string;
 export type ISODateTime = string;
 
-export type Cover = { icon: IconName; tone: Tone };
+export type Cover = { icon: IconName; tone: Tone; uri?: string };
 
 // ---------- Pessoas e organização ----------
 

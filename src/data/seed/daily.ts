@@ -42,6 +42,8 @@ export const records: DailyRecord[] = [
 ];
 
 // Ecrãs "05 Activities" e "05.1 Activity – Finger painting".
+const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=70`;
+
 export const activities: Activity[] = [
   {
     id: 'act_finger', roomId: 'r_bees', educatorId: 'u_sofia', date: '2026-09-25', time: '10:30',
@@ -49,10 +51,10 @@ export const activities: Activity[] = [
     description: 'Exploring primary colours with washable paint on backdrop paper. Each child chose colours freely and mixed them with their hands.',
     objectives: ['Fine motor skills', 'Colours', 'Sensory play'],
     photos: [
-      { icon: 'sun', tone: 'blue' },
-      { icon: 'smile', tone: 'honey' },
-      { icon: 'palette', tone: 'red' },
-      { icon: 'star', tone: 'green' },
+      { icon: 'smile', tone: 'honey', uri: unsplash('1537440499989-de5f6b6854de') },
+      { icon: 'palette', tone: 'red', uri: unsplash('1769720205277-7f4b81d497c6') },
+      { icon: 'sun', tone: 'blue', uri: unsplash('1568126709698-2c92f8831a70') },
+      { icon: 'star', tone: 'green', uri: unsplash('1560421683-6856ea585c78') },
     ],
     childIds: ['c_tomas', 'c_leonor', 'c_beatriz_costa', 'c_martim'],
     educatorNote: 'Tomás loved mixing yellow and blue to make green. He always picked blue first!',
@@ -63,10 +65,10 @@ export const activities: Activity[] = [
     description: 'We planted beans and watched how seeds grow.',
     objectives: ['Nature', 'Autonomy'],
     photos: [
-      { icon: 'sprout', tone: 'honey' },
-      { icon: 'sun', tone: 'green' },
-      { icon: 'droplet', tone: 'blue' },
-      { icon: 'smile', tone: 'honey' },
+      { icon: 'sprout', tone: 'green', uri: unsplash('1657664058691-2633847111c4') },
+      { icon: 'sun', tone: 'honey', uri: unsplash('1598132393715-6538660246fa') },
+      { icon: 'droplet', tone: 'blue', uri: unsplash('1709581853819-ab098f133820') },
+      { icon: 'smile', tone: 'honey', uri: unsplash('1652040004899-6391e16b8781') },
     ],
     childIds: ['c_tomas', 'c_leonor', 'c_martim', 'c_matilde'],
     educatorNote: 'Tomás watered the beans every day this week.',
@@ -76,7 +78,11 @@ export const activities: Activity[] = [
     title: 'Music circle', category: 'music',
     description: 'Songs and percussion instruments.',
     objectives: ['Rhythm', 'Social'],
-    photos: [{ icon: 'star', tone: 'purple' }],
+    photos: [
+      { icon: 'star', tone: 'purple', uri: unsplash('1774624345051-8dacfc94dea2') },
+      { icon: 'smile', tone: 'honey', uri: unsplash('1774624345025-f73936b94dbf') },
+      { icon: 'star', tone: 'blue', uri: unsplash('1707671843744-ae47b02c2ddb') },
+    ],
     childIds: ['c_beatriz', 'c_rodrigo'],
   },
 ];
