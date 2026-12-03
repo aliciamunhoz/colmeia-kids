@@ -12,6 +12,8 @@ export { IconTile } from './IconTile';
 export { LinkText } from './LinkText';
 export { OptionGroup } from './OptionGroup';
 export { ProgressBar } from './ProgressBar';
+export { RatingBadge } from './RatingBadge';
+export { RatingSelector } from './RatingSelector';
 export { Screen } from './Screen';
 export { ScreenHeader } from './ScreenHeader';
 export { SectionHeader } from './SectionHeader';

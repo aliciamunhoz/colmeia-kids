@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AppText, Card, Chip, Icon, IconButton, IconTile, Screen, ScreenHeader, type IconName } from '@/components';
+import { AppText, Card, Chip, Icon, IconButton, IconTile, RatingBadge, Screen, ScreenHeader, type IconName } from '@/components';
 import {
   dayOfMonth,
   getActivitiesForChild,
@@ -15,7 +15,7 @@ import {
 } from '@/data';
 import type { DiaryScreenProps } from '@/navigation/types';
 import { colors, radius, spacing, type Tone } from '@/theme';
-import type { DailyRecord } from '@/types/models';
+import type { DailyRecord, Rating } from '@/types/models';
 import { describeRecord } from '../shared/presentation';
 import { firstName, useSelectedChild } from './SelectedChildContext';
 
@@ -37,6 +37,7 @@ type TimelineItem = {
   title: string;
   subtitle?: string;
   pill?: { label: string; tone: Tone; icon?: IconName };
+  rating?: Rating;
   onPress?: () => void;
 };
 
@@ -138,6 +139,7 @@ export function DiaryScreen({ navigation, route }: DiaryScreenProps<'Diary'>) {
                 <AppText variant="bodyStrong">{item.title}</AppText>
                 {item.subtitle && <AppText variant="small" color="textSecondary">{item.subtitle}</AppText>}
               </View>
+              {item.rating && <RatingBadge rating={item.rating} />}
               {item.pill && <Chip small label={item.pill.label} tone={item.pill.tone} icon={item.pill.icon} />}
             </View>
           </Card>

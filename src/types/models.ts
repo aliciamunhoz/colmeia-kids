@@ -93,7 +93,7 @@ export type Attendance = {
 
 export type AttendanceStatus = 'expected' | 'present' | 'left';
 
-export type MealAmount = 'none' | 'little' | 'half' | 'almostAll' | 'all';
+export type Rating = 'excellent' | 'good' | 'fair' | 'poor';
 export type Mood = 'happy' | 'calm' | 'sad' | 'grumpy' | 'tired';
 export type Behaviour = 'calm' | 'restless' | 'engaged';
 export type Wellbeing = 'well' | 'feverish' | 'discomfort';
@@ -108,9 +108,9 @@ type RecordBase = {
 };
 
 export type DailyRecord =
-  | (RecordBase & { type: 'meal'; meal: 'breakfast' | 'lunch' | 'snack'; description: string; amount: MealAmount })
-  | (RecordBase & { type: 'sleep'; start: Time; end: Time; note?: string })
-  | (RecordBase & { type: 'hygiene'; description: string })
+  | (RecordBase & { type: 'meal'; meal: 'breakfast' | 'lunch' | 'snack'; description: string; rating: Rating })
+  | (RecordBase & { type: 'sleep'; start: Time; end: Time; rating: Rating; note?: string })
+  | (RecordBase & { type: 'hygiene'; description: string; rating: Rating })
   | (RecordBase & { type: 'mood'; mood: Mood; behaviour?: Behaviour; wellbeing?: Wellbeing; note?: string })
   | (RecordBase & { type: 'incident'; kind: IncidentKind; description: string; notes?: string })
   | (RecordBase & { type: 'note'; text: string });

@@ -18,27 +18,27 @@ export const attendance: Attendance[] = [
 
 // Diário do Tomás — ecrã "04 Diary" (sexta, 25) e variantes de segunda a quinta.
 export const records: DailyRecord[] = [
-  { id: 'rec_1', childId: 'c_tomas', date: '2026-09-25', time: '09:15', createdBy: 'u_sofia', type: 'meal', meal: 'breakfast', description: 'Milk and oat porridge', amount: 'all' },
-  { id: 'rec_2', childId: 'c_tomas', date: '2026-09-25', time: '11:45', createdBy: 'u_sofia', type: 'hygiene', description: 'Nappy change · hand washing' },
-  { id: 'rec_3', childId: 'c_tomas', date: '2026-09-25', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Vegetable soup, rice with fish, fruit', amount: 'all' },
-  { id: 'rec_4', childId: 'c_tomas', date: '2026-09-25', time: '12:50', createdBy: 'u_sofia', type: 'sleep', start: '12:50', end: '14:15', note: 'fell asleep easily' },
-  { id: 'rec_5', childId: 'c_tomas', date: '2026-09-25', time: '15:10', createdBy: 'u_sofia', type: 'hygiene', description: 'Nappy change' },
-  { id: 'rec_6', childId: 'c_tomas', date: '2026-09-25', time: '15:30', createdBy: 'u_sofia', type: 'meal', meal: 'snack', description: 'Yoghurt and bread', amount: 'half' },
+  { id: 'rec_1', childId: 'c_tomas', date: '2026-09-25', time: '09:15', createdBy: 'u_sofia', type: 'meal', meal: 'breakfast', description: 'Milk and oat porridge', rating: 'excellent' },
+  { id: 'rec_2', childId: 'c_tomas', date: '2026-09-25', time: '11:45', createdBy: 'u_sofia', type: 'hygiene', description: 'Nappy change · hand washing', rating: 'excellent' },
+  { id: 'rec_3', childId: 'c_tomas', date: '2026-09-25', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Vegetable soup, rice with fish, fruit', rating: 'excellent' },
+  { id: 'rec_4', childId: 'c_tomas', date: '2026-09-25', time: '12:50', createdBy: 'u_sofia', type: 'sleep', start: '12:50', end: '14:15', note: 'fell asleep easily', rating: 'excellent' },
+  { id: 'rec_5', childId: 'c_tomas', date: '2026-09-25', time: '15:10', createdBy: 'u_sofia', type: 'hygiene', description: 'Nappy change', rating: 'good' },
+  { id: 'rec_6', childId: 'c_tomas', date: '2026-09-25', time: '15:30', createdBy: 'u_sofia', type: 'meal', meal: 'snack', description: 'Yoghurt and bread', rating: 'fair' },
   // Home: "Hygiene · 4 records · Last at 15:10"
-  { id: 'rec_7', childId: 'c_tomas', date: '2026-09-25', time: '09:40', createdBy: 'u_sofia', type: 'hygiene', description: 'Hand washing' },
-  { id: 'rec_8', childId: 'c_tomas', date: '2026-09-25', time: '14:30', createdBy: 'u_sofia', type: 'hygiene', description: 'Nappy change' },
+  { id: 'rec_7', childId: 'c_tomas', date: '2026-09-25', time: '09:40', createdBy: 'u_sofia', type: 'hygiene', description: 'Hand washing', rating: 'good' },
+  { id: 'rec_8', childId: 'c_tomas', date: '2026-09-25', time: '14:30', createdBy: 'u_sofia', type: 'hygiene', description: 'Nappy change', rating: 'excellent' },
   { id: 'rec_9', childId: 'c_tomas', date: '2026-09-25', time: '16:00', createdBy: 'u_sofia', type: 'mood', mood: 'happy', behaviour: 'engaged', wellbeing: 'well', note: 'Played a lot outside' },
   { id: 'rec_10', childId: 'c_tomas', date: '2026-09-25', time: '16:05', createdBy: 'u_sofia', type: 'note', text: 'He was all smiles and played a lot with Leonor.' },
   // Dias anteriores
   { id: 'rec_11', childId: 'c_tomas', date: '2026-09-24', time: '10:20', createdBy: 'u_sofia', type: 'incident', kind: 'fall', description: 'Tripped in the playground and hit his knee on the ground.', notes: 'Ice applied. He was fine and went back to playing.' },
-  { id: 'rec_12', childId: 'c_tomas', date: '2026-09-24', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Chicken soup, pasta, pear', amount: 'almostAll' },
-  { id: 'rec_13', childId: 'c_tomas', date: '2026-09-24', time: '12:45', createdBy: 'u_sofia', type: 'sleep', start: '12:45', end: '14:30' },
-  { id: 'rec_14', childId: 'c_tomas', date: '2026-09-23', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Fish, potatoes and broccoli', amount: 'half' },
-  { id: 'rec_15', childId: 'c_tomas', date: '2026-09-22', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Lentil soup, rice with turkey', amount: 'all' },
-  { id: 'rec_16', childId: 'c_tomas', date: '2026-09-21', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Pumpkin soup, omelette', amount: 'little' },
+  { id: 'rec_12', childId: 'c_tomas', date: '2026-09-24', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Chicken soup, pasta, pear', rating: 'good' },
+  { id: 'rec_13', childId: 'c_tomas', date: '2026-09-24', time: '12:45', createdBy: 'u_sofia', type: 'sleep', start: '12:45', end: '14:30', rating: 'fair' },
+  { id: 'rec_14', childId: 'c_tomas', date: '2026-09-23', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Fish, potatoes and broccoli', rating: 'fair' },
+  { id: 'rec_15', childId: 'c_tomas', date: '2026-09-22', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Lentil soup, rice with turkey', rating: 'excellent' },
+  { id: 'rec_16', childId: 'c_tomas', date: '2026-09-21', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Pumpkin soup, omelette', rating: 'poor' },
   // Outra criança (para provar que os filtros por criança funcionam)
-  { id: 'rec_17', childId: 'c_leonor', date: '2026-09-25', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Vegetable soup, rice with fish', amount: 'almostAll' },
-  { id: 'rec_18', childId: 'c_beatriz', date: '2026-09-25', time: '12:00', createdBy: 'u_ines', type: 'meal', meal: 'lunch', description: 'Lactose-free menu', amount: 'all' },
+  { id: 'rec_17', childId: 'c_leonor', date: '2026-09-25', time: '12:00', createdBy: 'u_sofia', type: 'meal', meal: 'lunch', description: 'Vegetable soup, rice with fish', rating: 'good' },
+  { id: 'rec_18', childId: 'c_beatriz', date: '2026-09-25', time: '12:00', createdBy: 'u_ines', type: 'meal', meal: 'lunch', description: 'Lactose-free menu', rating: 'excellent' },
 ];
 
 // Ecrãs "05 Activities" e "05.1 Activity – Finger painting".

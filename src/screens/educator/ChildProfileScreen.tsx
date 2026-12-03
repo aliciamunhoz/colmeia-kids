@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AppText, Avatar, Button, Card, Chip, Icon, IconButton, IconTile, LinkText, Screen, ScreenHeader, SectionHeader } from '@/components';
+import { AppText, Avatar, Button, Card, Chip, Icon, IconButton, IconTile, LinkText, RatingBadge, Screen, ScreenHeader, SectionHeader } from '@/components';
 import { ageFrom, formatRelativeDay, getAttendance, getAttendanceStatus, getChild, getRecentRecords, getRoom, getUser, useData } from '@/data';
 import type { RoomScreenProps } from '@/navigation/types';
 import { colors, radius, spacing } from '@/theme';
@@ -124,11 +124,10 @@ export function ChildProfileScreen({ navigation, route }: RoomScreenProps<'Child
             <View key={r.id} style={styles.historyRow}>
               <IconTile icon={view.icon} tone={view.tone} size={40} />
               <View style={styles.flex}>
-                <AppText variant="bodyStrong" numberOfLines={1}>
-                  {view.title}{r.type === 'meal' && view.pill ? ` · ${view.pill.label.toLowerCase()}` : ''}
-                </AppText>
+                <AppText variant="bodyStrong" numberOfLines={1}>{view.title}</AppText>
                 <AppText variant="small" color="textSecondary">{formatRelativeDay(r.date)}, {r.time}</AppText>
               </View>
+              {view.rating && <RatingBadge rating={view.rating} />}
             </View>
           );
         })}

@@ -1,20 +1,12 @@
 import type { IconName } from '@/components';
 import { formatDuration, minutesBetween } from '@/data';
 import type { Tone } from '@/theme';
-import type { Conversation, DailyRecord, User, InvoiceStatus, MealAmount, Mood, NotificationKind } from '@/types/models';
+import type { Conversation, DailyRecord, User, InvoiceStatus, Mood, NotificationKind, Rating } from '@/types/models';
 
 type Pill = { label: string; tone: Tone; icon?: IconName };
-export type RecordView = { icon: IconName; tone: Tone; title: string; subtitle?: string; pill?: Pill };
+export type RecordView = { icon: IconName; tone: Tone; title: string; subtitle?: string; pill?: Pill; rating?: Rating };
 
 export const mealLabel = { breakfast: 'Breakfast', lunch: 'Lunch', snack: 'Snack' } as const;
-
-const amountPill: Record<MealAmount, Pill> = {
-  all: { label: 'Ate everything', tone: 'green', icon: 'check' },
-  almostAll: { label: 'Ate almost all', tone: 'green' },
-  half: { label: 'Ate half', tone: 'honey' },
-  little: { label: 'Ate a little', tone: 'honey' },
-  none: { label: "Didn't eat", tone: 'red' },
-};
 
 export const moodLabel: Record<Mood, string> = {
   happy: 'Cheerful',
@@ -29,16 +21,17 @@ const incidentLabel = { fall: 'minor fall', bite: 'bite', fever: 'fever', scratc
 export function describeRecord(r: DailyRecord): RecordView {
   switch (r.type) {
     case 'meal':
-      return { icon: 'utensils', tone: 'green', title: mealLabel[r.meal], subtitle: r.description, pill: amountPill[r.amount] };
+      return { icon: 'utensils', tone: 'green', title: mealLabel[r.meal], subtitle: r.description, rating: r.rating };
     case 'sleep':
       return {
         icon: 'moon',
         tone: 'blue',
         title: `Nap · ${formatDuration(minutesBetween(r.start, r.end))}`,
         subtitle: `${r.start} – ${r.end}${r.note ? ` · ${r.note}` : ''}`,
+        rating: r.rating,
       };
     case 'hygiene':
-      return { icon: 'droplet', tone: 'blue', title: 'Hygiene', subtitle: r.description };
+      return { icon: 'droplet', tone: 'blue', title: 'Hygiene', subtitle: r.description, rating: r.rating };
     case 'mood':
       return { icon: 'smile', tone: 'honey', title: `Mood: ${moodLabel[r.mood]}`, subtitle: r.note };
     case 'incident':

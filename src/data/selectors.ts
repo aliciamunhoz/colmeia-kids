@@ -128,7 +128,7 @@ export function getDailySummary(d: AppData, childId: ID, date: ISODate = TODAY) 
       minutes: sleeps.reduce((sum, s) => sum + minutesBetween(s.start, s.end), 0),
       last: sleeps.at(-1),
     },
-    hygiene: { count: hygiene.length, lastTime: hygiene.at(-1)?.time },
+    hygiene: { count: hygiene.length, lastTime: hygiene.at(-1)?.time, last: hygiene.at(-1) },
     mood: moods.at(-1) as { mood: Mood; note?: string } | undefined,
   };
 }

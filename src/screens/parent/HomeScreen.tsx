@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AppText, Avatar, Card, ChildSwitcher, Icon, IconButton, IconTile, Screen, SectionHeader, type IconName } from '@/components';
+import { AppText, Avatar, Card, ChildSwitcher, Icon, IconButton, IconTile, RatingBadge, Screen, SectionHeader, type IconName } from '@/components';
 import { useCurrentUser } from '@/context/AuthContext';
 import {
   formatDuration,
@@ -15,6 +15,7 @@ import {
 } from '@/data';
 import type { HomeScreenProps } from '@/navigation/types';
 import { colors, radius, spacing, type Tone } from '@/theme';
+import type { Rating } from '@/types/models';
 import { moodLabel } from '../shared/presentation';
 import { firstName, useSelectedChild } from './SelectedChildContext';
 
@@ -101,11 +102,11 @@ export function HomeScreen({ navigation }: HomeScreenProps<'Home'>) {
       />
       <View style={styles.grid2}>
         <SummaryCard icon="utensils" tone="green" label="Meals" value={`${summary.meals.count} of ${summary.meals.planned}`}
-          detail={summary.meals.lunch ? `Lunch: ${summary.meals.lunch.amount === 'all' ? 'ate everything' : 'ate some'}` : 'No lunch yet'} />
+          detail={summary.meals.lunch ? 'Lunch' : 'No lunch yet'} rating={summary.meals.lunch?.rating} />
         <SummaryCard icon="moon" tone="blue" label="Nap" value={summary.sleep.minutes ? formatDuration(summary.sleep.minutes) : '—'}
-          detail={summary.sleep.last ? `${summary.sleep.last.start} – ${summary.sleep.last.end}` : 'No nap yet'} />
+          detail={summary.sleep.last ? `${summary.sleep.last.start} – ${summary.sleep.last.end}` : 'No nap yet'} rating={summary.sleep.last?.rating} />
         <SummaryCard icon="droplet" tone="blue" label="Hygiene" value={`${summary.hygiene.count} records`}
-          detail={summary.hygiene.lastTime ? `Last at ${summary.hygiene.lastTime}` : '—'} />
+          detail={summary.hygiene.lastTime ? `Last at ${summary.hygiene.lastTime}` : '—'} rating={summary.hygiene.last?.rating} />
         <SummaryCard icon="palette" tone="honey" label="General mood" value={summary.mood ? moodLabel[summary.mood.mood] : '—'}
           detail={summary.mood?.note ?? 'Not recorded yet'} />
       </View>
@@ -128,9 +129,9 @@ export function HomeScreen({ navigation }: HomeScreenProps<'Home'>) {
   );
 }
 
-type SummaryCardProps = { icon: IconName; tone: Tone; label: string; value: string; detail: string };
+type SummaryCardProps = { icon: IconName; tone: Tone; label: string; value: string; detail: string; rating?: Rating };
 
-function SummaryCard({ icon, tone, label, value, detail }: SummaryCardProps) {
+function SummaryCard({ icon, tone, label, value, detail, rating }: SummaryCardProps) {
   return (
     <Card style={styles.summary}>
       <View style={styles.summaryTop}>
@@ -140,13 +141,17 @@ function SummaryCard({ icon, tone, label, value, detail }: SummaryCardProps) {
           <AppText variant="highlight" numberOfLines={1}>{value}</AppText>
         </View>
       </View>
-      <AppText variant="caption" color="textSecondary" numberOfLines={1}>{detail}</AppText>
+      <View style={styles.summaryDetail}>
+        <AppText variant="caption" color="textSecondary" numberOfLines={1} style={styles.flex}>{detail}</AppText>
+        {rating && <RatingBadge rating={rating} />}
+      </View>
     </Card>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  summaryDetail: { flexDirection: 'row', alignItems: 'center', gap: spacing.xxs },
   greeting: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingTop: spacing.xs },
   status: {
     backgroundColor: colors.accent,

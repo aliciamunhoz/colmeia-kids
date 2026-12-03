@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AppText, Button, Card, Icon, OptionGroup, Screen, ScreenHeader, TextField, type IconName } from '@/components';
+import { AppText, Button, Card, Icon, OptionGroup, RatingSelector, Screen, ScreenHeader, TextField, type IconName } from '@/components';
 import { formatDuration, isValidTime, minutesBetween, nowTime } from '@/data';
 import { colors, radius, spacing, tones } from '@/theme';
-import type { MealAmount } from '@/types/models';
+import type { Rating } from '@/types/models';
 import { useRecordForm } from './useRecordForm';
 
 type Kind = 'meal' | 'sleep' | 'hygiene';
@@ -22,7 +22,7 @@ export function NewRecordScreen() {
   const [kind, setKind] = useState<Kind>(params.type ?? 'meal');
   const [meal, setMeal] = useState<Meal>('lunch');
   const [time, setTime] = useState(nowTime());
-  const [amount, setAmount] = useState<MealAmount>('all');
+  const [rating, setRating] = useState<Rating>('excellent');
   const [notes, setNotes] = useState('');
   const [start, setStart] = useState('12:50');
   const [end, setEnd] = useState('14:15');
@@ -38,14 +38,14 @@ export function NewRecordScreen() {
     if (kind === 'meal') {
       if (!isValidTime(time)) return setError('Use the format HH:MM (e.g. 12:00).');
       const description = notes.trim() || `${meal[0].toUpperCase()}${meal.slice(1)}`;
-      actions.addRecord({ ...base, type: 'meal', meal, amount, description, time });
+      actions.addRecord({ ...base, type: 'meal', meal, rating, description, time });
     } else if (kind === 'sleep') {
       if (duration <= 0) return setError('The end must be after the start (HH:MM).');
-      actions.addRecord({ ...base, type: 'sleep', start, end, note: notes.trim() || undefined, time: start });
+      actions.addRecord({ ...base, type: 'sleep', start, end, rating, note: notes.trim() || undefined, time: start });
     } else {
       if (!isValidTime(time)) return setError('Use the format HH:MM (e.g. 15:10).');
       const description = notes.trim() ? `${hygiene} · ${notes.trim()}` : hygiene;
-      actions.addRecord({ ...base, type: 'hygiene', description, time });
+      actions.addRecord({ ...base, type: 'hygiene', description, rating, time });
     }
     goBack();
   };
@@ -87,20 +87,8 @@ export function NewRecordScreen() {
             ]}
           />
           <TextField label="Time" icon="clock" value={time} onChangeText={setTime} placeholder="HH:MM" />
-          <Label text="Amount eaten" />
-          <OptionGroup
-            fill
-            selectedStyle="green"
-            value={amount}
-            onChange={setAmount}
-            options={[
-              { value: 'none', label: 'None' },
-              { value: 'little', label: 'A little' },
-              { value: 'half', label: 'Half' },
-              { value: 'almostAll', label: 'Almost all' },
-              { value: 'all', label: 'All' },
-            ]}
-          />
+          <Label text="Rating" />
+          <RatingSelector value={rating} onChange={setRating} />
           <TextField label="Notes" value={notes} onChangeText={setNotes} placeholder="Had seconds of soup." multiline />
         </>
       )}
@@ -122,6 +110,8 @@ export function NewRecordScreen() {
             <Icon name="moon" size={16} color={colors.info} />
             <AppText variant="label" color="info">Duration: {duration > 0 ? formatDuration(duration) : '—'}</AppText>
           </View>
+          <Label text="Rating" />
+          <RatingSelector value={rating} onChange={setRating} />
           <TextField label="Notes" value={notes} onChangeText={setNotes} placeholder="Fell asleep easily" />
         </Card>
       )}
@@ -135,6 +125,8 @@ export function NewRecordScreen() {
             options={['Nappy change', 'Hand washing', 'Toilet', 'Teeth brushing'].map((v) => ({ value: v, label: v }))}
           />
           <TextField label="Time" icon="clock" value={time} onChangeText={setTime} placeholder="HH:MM" />
+          <Label text="Rating" />
+          <RatingSelector value={rating} onChange={setRating} />
           <TextField label="Notes" value={notes} onChangeText={setNotes} placeholder="Optional" />
         </>
       )}
