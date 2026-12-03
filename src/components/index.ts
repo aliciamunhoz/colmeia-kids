@@ -11,6 +11,7 @@ export { IconButton } from './IconButton';
 export { IconTile } from './IconTile';
 export { LinkText } from './LinkText';
 export { OptionGroup } from './OptionGroup';
+export { PhotoPicker } from './PhotoPicker';
 export { ProgressBar } from './ProgressBar';
 export { RatingBadge } from './RatingBadge';
 export { RatingSelector } from './RatingSelector';

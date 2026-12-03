@@ -108,9 +108,9 @@ type RecordBase = {
 };
 
 export type DailyRecord =
-  | (RecordBase & { type: 'meal'; meal: 'breakfast' | 'lunch' | 'snack'; description: string; rating: Rating })
-  | (RecordBase & { type: 'sleep'; start: Time; end: Time; rating: Rating; note?: string })
-  | (RecordBase & { type: 'hygiene'; description: string; rating: Rating })
+  | (RecordBase & { type: 'meal'; meal: 'breakfast' | 'lunch' | 'snack'; description: string; rating: Rating; photos: string[] })
+  | (RecordBase & { type: 'sleep'; start: Time; end: Time; rating: Rating; photos: string[]; note?: string })
+  | (RecordBase & { type: 'hygiene'; description: string; rating: Rating; photos: string[] })
   | (RecordBase & { type: 'mood'; mood: Mood; behaviour?: Behaviour; wellbeing?: Wellbeing; note?: string })
   | (RecordBase & { type: 'incident'; kind: IncidentKind; description: string; notes?: string })
   | (RecordBase & { type: 'note'; text: string });

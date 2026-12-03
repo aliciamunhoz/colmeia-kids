@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Image, Modal, Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText, Card, Chip, Icon, IconButton, IconTile, RatingBadge, Screen, ScreenHeader, type IconName } from '@/components';
 import {
@@ -38,6 +38,7 @@ type TimelineItem = {
   subtitle?: string;
   pill?: { label: string; tone: Tone; icon?: IconName };
   rating?: Rating;
+  photos?: string[];
   onPress?: () => void;
 };
 
@@ -46,6 +47,7 @@ export function DiaryScreen({ navigation, route }: DiaryScreenProps<'Diary'>) {
   const { child, room } = useSelectedChild();
   const [date, setDate] = useState(route.params?.date ?? TODAY);
   const [filter, setFilter] = useState<Filter>('all');
+  const [openPhoto, setOpenPhoto] = useState<string | null>(null);
 
   useEffect(() => {
     if (route.params?.date) setDate(route.params.date);
@@ -142,6 +144,20 @@ export function DiaryScreen({ navigation, route }: DiaryScreenProps<'Diary'>) {
               {item.rating && <RatingBadge rating={item.rating} />}
               {item.pill && <Chip small label={item.pill.label} tone={item.pill.tone} icon={item.pill.icon} />}
             </View>
+            {item.photos && item.photos.length > 0 && (
+              <View style={styles.photos}>
+                {item.photos.map((uri, index) => (
+                  <Pressable
+                    key={uri}
+                    onPress={() => setOpenPhoto(uri)}
+                    accessibilityRole="imagebutton"
+                    accessibilityLabel={`Open photo ${index + 1} of ${item.title}`}
+                  >
+                    <Image source={{ uri }} style={styles.photo} />
+                  </Pressable>
+                ))}
+              </View>
+            )}
           </Card>
         </View>
       ))}
@@ -156,6 +172,15 @@ export function DiaryScreen({ navigation, route }: DiaryScreenProps<'Diary'>) {
             </AppText>
           </View>
         ))}
+
+      <Modal visible={openPhoto !== null} transparent animationType="fade" onRequestClose={() => setOpenPhoto(null)}>
+        <Pressable style={styles.viewer} onPress={() => setOpenPhoto(null)} accessibilityRole="button" accessibilityLabel="Close photo">
+          {openPhoto && <Image source={{ uri: openPhoto }} style={styles.viewerImage} resizeMode="contain" />}
+          <View style={styles.viewerClose}>
+            <Icon name="x" size={22} color={colors.textOnPrimary} />
+          </View>
+        </Pressable>
+      </Modal>
     </Screen>
   );
 }
@@ -180,6 +205,21 @@ const styles = StyleSheet.create({
   time: { width: 40, paddingTop: spacing.md },
   item: { flex: 1, padding: spacing.sm },
   itemRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  photos: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: spacing.sm },
+  photo: { width: 64, height: 64, borderRadius: radius.sm, backgroundColor: colors.border },
+  viewer: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.md, backgroundColor: 'rgba(24, 35, 90, 0.92)' },
+  viewerImage: { width: '100%', height: '80%' },
+  viewerClose: {
+    position: 'absolute',
+    top: spacing.xl,
+    right: spacing.md,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+  },
   note: {
     flexDirection: 'row',
     gap: spacing.sm,

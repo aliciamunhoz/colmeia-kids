@@ -4,7 +4,7 @@ import type { Tone } from '@/theme';
 import type { Conversation, DailyRecord, User, InvoiceStatus, Mood, NotificationKind, Rating } from '@/types/models';
 
 type Pill = { label: string; tone: Tone; icon?: IconName };
-export type RecordView = { icon: IconName; tone: Tone; title: string; subtitle?: string; pill?: Pill; rating?: Rating };
+export type RecordView = { icon: IconName; tone: Tone; title: string; subtitle?: string; pill?: Pill; rating?: Rating; photos?: string[] };
 
 export const mealLabel = { breakfast: 'Breakfast', lunch: 'Lunch', snack: 'Snack' } as const;
 
@@ -21,7 +21,7 @@ const incidentLabel = { fall: 'minor fall', bite: 'bite', fever: 'fever', scratc
 export function describeRecord(r: DailyRecord): RecordView {
   switch (r.type) {
     case 'meal':
-      return { icon: 'utensils', tone: 'green', title: mealLabel[r.meal], subtitle: r.description, rating: r.rating };
+      return { icon: 'utensils', tone: 'green', title: mealLabel[r.meal], subtitle: r.description, rating: r.rating, photos: r.photos };
     case 'sleep':
       return {
         icon: 'moon',
@@ -29,9 +29,10 @@ export function describeRecord(r: DailyRecord): RecordView {
         title: `Nap · ${formatDuration(minutesBetween(r.start, r.end))}`,
         subtitle: `${r.start} – ${r.end}${r.note ? ` · ${r.note}` : ''}`,
         rating: r.rating,
+        photos: r.photos,
       };
     case 'hygiene':
-      return { icon: 'droplet', tone: 'blue', title: 'Hygiene', subtitle: r.description, rating: r.rating };
+      return { icon: 'droplet', tone: 'blue', title: 'Hygiene', subtitle: r.description, rating: r.rating, photos: r.photos };
     case 'mood':
       return { icon: 'smile', tone: 'honey', title: `Mood: ${moodLabel[r.mood]}`, subtitle: r.note };
     case 'incident':
