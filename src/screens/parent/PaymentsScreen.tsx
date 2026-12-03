@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { AppText, Button, Card, Chip, IconTile, Screen, ScreenHeader } from '@/components';
+import { AppText, Button, Card, Chip, IconTile, InvoicePdfButton, Screen, ScreenHeader } from '@/components';
 import { formatCurrency, formatMonth, formatShortDate, getInvoiceStatus, getParentBilling, TODAY, useData } from '@/data';
 import { colors, radius, spacing } from '@/theme';
 import { invoiceStatusPill } from '../shared/presentation';
@@ -82,15 +82,18 @@ export function PaymentsScreen() {
           const pill = invoiceStatusPill[getInvoiceStatus(invoice)];
           return (
             <View key={invoice.id} style={styles.invoice}>
-              <IconTile icon="file" tone="honey" size={44} />
-              <View style={styles.flex}>
-                <AppText variant="bodyStrong">{formatMonth(invoice.month)}</AppText>
-                <AppText variant="small" color="textSecondary">{invoice.description}</AppText>
+              <View style={styles.invoiceRow}>
+                <IconTile icon="file" tone="honey" size={44} />
+                <View style={styles.flex}>
+                  <AppText variant="bodyStrong">{formatMonth(invoice.month)}</AppText>
+                  <AppText variant="small" color="textSecondary">{invoice.description}</AppText>
+                </View>
+                <View style={styles.amount}>
+                  <AppText variant="bodyStrong">{formatCurrency(invoice.amount)}</AppText>
+                  <Chip small label={pill.label} tone={pill.tone} />
+                </View>
               </View>
-              <View style={styles.amount}>
-                <AppText variant="bodyStrong">{formatCurrency(invoice.amount)}</AppText>
-                <Chip small label={pill.label} tone={pill.tone} />
-              </View>
+              <InvoicePdfButton invoice={invoice} title="Download PDF" />
             </View>
           );
         })}
@@ -117,12 +120,11 @@ const styles = StyleSheet.create({
   stats: { flexDirection: 'row', gap: spacing.sm },
   stat: { flex: 1, gap: 2 },
   invoice: {
-    flexDirection: 'row',
-    alignItems: 'center',
     gap: spacing.sm,
     paddingVertical: spacing.md,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
+  invoiceRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   amount: { alignItems: 'flex-end', gap: 4 },
 });

@@ -1,7 +1,7 @@
 import type { IconName } from '@/components';
 import { formatDuration, minutesBetween } from '@/data';
 import type { Tone } from '@/theme';
-import type { Conversation, DailyRecord, User, InvoiceStatus, Mood, NotificationKind, Rating } from '@/types/models';
+import type { Conversation, DailyRecord, User, InvoiceStatus, Mood, NotificationKind, PaymentMethod, Rating } from '@/types/models';
 
 type Pill = { label: string; tone: Tone; icon?: IconName };
 export type RecordView = { icon: IconName; tone: Tone; title: string; subtitle?: string; pill?: Pill; rating?: Rating; photos?: string[] };
@@ -56,6 +56,10 @@ export const invoiceStatusPill: Record<InvoiceStatus, Pill> = {
   unpaid: { label: 'Unpaid', tone: 'red' },
   paid: { label: 'Paid', tone: 'green' },
   overdue: { label: 'Overdue', tone: 'honey' },
+};
+
+export const methodLabel: Record<PaymentMethod, string> = {
+  mbway: 'MB Way', multibanco: 'Multibanco', transfer: 'Bank transfer', debit: 'Direct debit', card: 'Card', cash: 'Cash',
 };
 
 export const activityCategoryLabel = {

@@ -9,6 +9,7 @@ export { GoogleMap } from './GoogleMap/GoogleMap';
 export { Icon, type IconName } from './Icon/Icon';
 export { IconButton } from './IconButton';
 export { IconTile } from './IconTile';
+export { InvoicePdfButton } from './InvoicePdfButton';
 export { LinkText } from './LinkText';
 export { OptionGroup } from './OptionGroup';
 export { PhotoPicker } from './PhotoPicker';

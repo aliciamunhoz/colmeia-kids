@@ -7,7 +7,7 @@ import type { AdminStackScreenProps } from '@/navigation/types';
 import { radius, spacing, tones } from '@/theme';
 import type { PaymentMethod } from '@/types/models';
 import { invoiceStatusPill } from '../shared/presentation';
-import { methodLabel } from './InvoiceDetailsScreen';
+import { methodLabel } from '../shared/presentation';
 
 const METHODS: PaymentMethod[] = ['mbway', 'multibanco', 'transfer', 'debit', 'cash'];
 

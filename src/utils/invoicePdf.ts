@@ -1,0 +1,46 @@
+import { Platform } from 'react-native';
+import * as Print from 'expo-print';
+import * as Sharing from 'expo-sharing';
+
+import { invoiceTemplate, type InvoiceDocument } from './invoiceTemplate';
+
+function printHtmlOnWeb(html: string) {
+  return new Promise<void>((resolve, reject) => {
+    const frame = document.createElement('iframe');
+    frame.style.position = 'fixed';
+    frame.style.width = '0';
+    frame.style.height = '0';
+    frame.style.border = '0';
+    document.body.appendChild(frame);
+    const win = frame.contentWindow;
+    if (!win) {
+      frame.remove();
+      reject(new Error('Could not open the print preview.'));
+      return;
+    }
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+    setTimeout(() => {
+      win.focus();
+      win.print();
+      setTimeout(() => frame.remove(), 1000);
+      resolve();
+    }, 250);
+  });
+}
+
+export async function generateInvoicePdf(doc: InvoiceDocument) {
+  const html = invoiceTemplate(doc);
+
+  if (Platform.OS === 'web') {
+    await printHtmlOnWeb(html);
+    return null;
+  }
+
+  const { uri } = await Print.printToFileAsync({ html });
+  if (await Sharing.isAvailableAsync()) {
+    await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: doc.invoice.number });
+  }
+  return uri;
+}

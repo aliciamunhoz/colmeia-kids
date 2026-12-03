@@ -1,18 +1,13 @@
 import type { ReactNode } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { AppText, Avatar, Button, Card, Chip, Icon, IconButton, IconTile, Screen, ScreenHeader, type AvatarName, type IconName } from '@/components';
+import { AppText, Avatar, Button, Card, Chip, Icon, IconTile, InvoicePdfButton, Screen, ScreenHeader, type AvatarName, type IconName } from '@/components';
 import {
   dateFromDateTime, daysBetweenDates, formatCurrency, formatDateTime, formatMonth, formatShortDate, getChild, getGuardians, getInvoiceStatus, getPaidAmount, getRoom, getUser, nowDateTime, TODAY, useData,
 } from '@/data';
 import type { AdminStackScreenProps } from '@/navigation/types';
 import { colors, radius, spacing } from '@/theme';
-import type { PaymentMethod } from '@/types/models';
-import { invoiceStatusPill } from '../shared/presentation';
-
-export const methodLabel: Record<PaymentMethod, string> = {
-  mbway: 'MB Way', multibanco: 'Multibanco', transfer: 'Bank transfer', debit: 'Direct debit', card: 'Card', cash: 'Cash',
-};
+import { invoiceStatusPill, methodLabel } from '../shared/presentation';
 
 export function InvoiceDetailsScreen({ navigation, route }: AdminStackScreenProps<'InvoiceDetails'>) {
   const { data, actions } = useData();
@@ -47,7 +42,6 @@ export function InvoiceDetailsScreen({ navigation, route }: AdminStackScreenProp
         <ScreenHeader
           title={invoice.number}
           subtitle={`Issued ${invoice.issuedAt ? formatShortDate(dateFromDateTime(invoice.issuedAt)) : '—'}${issuer ? ` · by ${issuer.name}` : ''}`}
-          right={<IconButton icon="download" accessibilityLabel="Download PDF" onPress={() => Alert.alert('PDF', 'The PDF would be generated in the full app.')} />}
         />
       }
     >
@@ -101,6 +95,8 @@ export function InvoiceDetailsScreen({ navigation, route }: AdminStackScreenProp
           ))}
         </Card>
       )}
+
+      <InvoicePdfButton invoice={invoice} fullWidth />
 
       {status !== 'paid' && (
         <View style={styles.row}>

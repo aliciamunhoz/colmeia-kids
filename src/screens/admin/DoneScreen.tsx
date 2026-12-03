@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { AppText, Avatar, Button, Card, Chip, Icon, IconButton, IconTile, LinkText, Screen, type AvatarName, type IconName } from '@/components';
+import { AppText, Avatar, Button, Card, Chip, Icon, IconButton, IconTile, InvoicePdfButton, LinkText, Screen, type AvatarName, type IconName } from '@/components';
 import { formatCurrency, formatMonth, getChild, getGuardians, getPaidAmount, getRoom, getUser, useData } from '@/data';
 import type { AdminStackScreenProps } from '@/navigation/types';
 import { colors, spacing } from '@/theme';
@@ -85,6 +85,7 @@ export function DoneScreen({ navigation, route }: AdminStackScreenProps<'Done'>)
     actions = (
       <>
         <Button title="View invoice" icon="file" fullWidth onPress={() => navigation.replace('InvoiceDetails', { invoiceId: invoice.id })} />
+        {kind === 'invoice' && <InvoicePdfButton invoice={invoice} fullWidth />}
         <Button title="Back to invoices" icon="back" variant="secondary" fullWidth onPress={() => backToList('Invoices')} />
       </>
     );

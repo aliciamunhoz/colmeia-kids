@@ -19,6 +19,7 @@ export type Daycare = {
   city: string;
   address: string;
   phone: string;
+  taxNumber?: string;
   openingHours: string;
   prices: { fullTime: number; halfDay: number; meals: number };
   coordinates?: { latitude: number; longitude: number };
