@@ -40,8 +40,10 @@ A câmara (leitura do QR e fotografias) só funciona num **dispositivo real**: o
 
 ### Check-in por QR
 
-- O QR contém `{"type":"colmeia-checkin","daycareId":"<id da creche>"}`. O ecrã **Door QR code** mostra o QR da creche ativa e o texto, que também pode ser usado num gerador de QR online.
-- A leitura só é aceite se o tipo estiver certo e a creche for a da criança selecionada.
+- São aceites dois QR codes:
+  - o **QR da disciplina** fornecido pelo professor, com o texto `DM-2026-DayCare`. Vale para qualquer creche;
+  - o QR da própria app, com `{"type":"colmeia-checkin","daycareId":"<id da creche>"}`. O ecrã **Door QR code** mostra o QR da creche ativa e o texto, que também pode ser usado num gerador de QR online. Só é aceite se a creche for a da criança selecionada.
+- Qualquer outro QR mostra o erro "Unknown QR code".
 - Sem entrada hoje → regista a entrada; com entrada e sem saída → regista a saída; com as duas → mostra um erro.
 - Fica gravada a hora e o encarregado que fez a leitura. A Home e a sala da educadora atualizam logo.
 
@@ -100,7 +102,8 @@ Um utilizador criado pela administração (Utilizadores → **+**) fica com a pa
 - [ ] Notificações: "Mark all read" → o ponto vermelho do sino desaparece
 - [ ] Diário: escolher outro dia na semana, filtrar por refeições, abrir o calendário e escolher 22 de setembro
 - [ ] Mensagens: abrir a conversa com a Educator Sofia (2 por ler) e enviar uma mensagem
-- [ ] Check-in (telemóvel): ler o QR do ecrã Door QR code → regista a saída do Tomás (a entrada das 08:42 já existe); ler outra vez → erro "already been recorded"
+- [ ] Check-in (telemóvel): ler o QR da disciplina (`DM-2026-DayCare`) → regista a saída do Tomás (a entrada das 08:42 já existe); ler outra vez → erro "already been recorded"
+- [ ] Check-in (telemóvel): com dados repostos, ler o QR do ecrã **Door QR code** → também regista a saída; o QR da outra creche (trocar no menu lateral) → erro "Wrong daycare"
 - [ ] Check-in: recusar a permissão da câmara → aparece a mensagem e o botão "Allow camera" / "Open settings"
 - [ ] Diário: tocar numa miniatura de foto → abre em tamanho grande
 - [ ] Pagamentos: "View invoice and reference" → "Pay now with MB Way (demo)" → a fatura passa a Paid
