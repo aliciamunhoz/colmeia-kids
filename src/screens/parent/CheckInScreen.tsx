@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
+import { useIsFocused } from '@react-navigation/native';
 
 import { AppText, Button, Card, ChildSwitcher, Icon, IconTile, Screen, ScreenHeader } from '@/components';
 import { useCurrentUser } from '@/context/AuthContext';
@@ -21,6 +22,7 @@ export function CheckInScreen() {
   const { user } = useCurrentUser();
   const { childrenList, child, room, selectChild } = useSelectedChild();
   const [permission, requestPermission] = useCameraPermissions();
+  const focused = useIsFocused();
   const [result, setResult] = useState<ScanResult | null>(null);
   const processing = useRef(false);
 
@@ -102,6 +104,8 @@ export function CheckInScreen() {
               />
             </View>
           </View>
+        ) : !focused ? (
+          <View style={styles.message} />
         ) : (
           <>
             <CameraView
