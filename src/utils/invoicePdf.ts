@@ -1,4 +1,5 @@
 import { Platform } from 'react-native';
+import { File, Paths } from 'expo-file-system';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 
@@ -38,7 +39,12 @@ export async function generateInvoicePdf(doc: InvoiceDocument) {
     return null;
   }
 
-  const { uri } = await Print.printToFileAsync({ html });
+  const { uri: printedUri } = await Print.printToFileAsync({ html });
+  const pdf = new File(Paths.cache, `${doc.invoice.number.replace(/[^\w-]+/g, '-')}.pdf`);
+  if (pdf.exists) pdf.delete();
+  await new File(printedUri).copy(pdf);
+  const uri = pdf.uri;
+
   if (await Sharing.isAvailableAsync()) {
     await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: doc.invoice.number });
   }
