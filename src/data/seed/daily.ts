@@ -134,15 +134,15 @@ export const milestones: Milestone[] = [
 
 // Ecrã "07 Portfolio".
 export const portfolio: PortfolioItem[] = [
-  { id: 'pf_1', childId: 'c_tomas', date: '2026-09-25', kind: 'photo', title: 'Finger painting', description: '“First painting! He always picked blue.” — Educator Sofia', cover: { icon: 'sun', tone: 'blue' }, authorId: 'u_sofia', activityId: 'act_finger' },
-  { id: 'pf_2', childId: 'c_tomas', date: '2026-09-25', kind: 'video', title: 'Singing time', description: 'Singing the bee song with the room.', cover: { icon: 'video', tone: 'red' }, authorId: 'u_sofia', duration: '0:42' },
-  { id: 'pf_3', childId: 'c_tomas', date: '2026-09-24', kind: 'photo', title: 'Sunny morning', description: 'Playing in the garden.', cover: { icon: 'sun', tone: 'honey' }, authorId: 'u_sofia' },
-  { id: 'pf_4', childId: 'c_tomas', date: '2026-09-24', kind: 'artwork', title: 'Colour mix', description: 'Yellow + blue = green!', cover: { icon: 'palette', tone: 'honey' }, authorId: 'u_sofia' },
-  { id: 'pf_5', childId: 'c_tomas', date: '2026-09-22', kind: 'photo', title: 'Star helper', description: 'Helped tidy up the toys.', cover: { icon: 'star', tone: 'green' }, authorId: 'u_sofia' },
-  { id: 'pf_6', childId: 'c_tomas', date: '2026-09-18', kind: 'photo', title: 'Hive garden', description: 'Watering the beans.', cover: { icon: 'image', tone: 'green' }, authorId: 'u_sofia', activityId: 'act_garden' },
-  { id: 'pf_7', childId: 'c_tomas', date: '2026-09-15', kind: 'photo', title: 'Big smile', description: 'Story time.', cover: { icon: 'smile', tone: 'blue' }, authorId: 'u_sofia' },
-  { id: 'pf_8', childId: 'c_tomas', date: '2026-09-12', kind: 'progress', title: 'First running steps', description: 'Motor skills milestone.', cover: { icon: 'sprout', tone: 'green' }, authorId: 'u_sofia' },
-  { id: 'pf_9', childId: 'c_tomas', date: '2026-09-08', kind: 'photo', title: 'Snack time', description: 'Eating fruit on his own.', cover: { icon: 'image', tone: 'red' }, authorId: 'u_sofia' },
-  { id: 'pf_10', childId: 'c_tomas', date: '2026-08-28', kind: 'artwork', title: 'Hand print', description: 'Summer hand print.', cover: { icon: 'palette', tone: 'purple' }, authorId: 'u_sofia' },
-  { id: 'pf_11', childId: 'c_beatriz', date: '2026-09-25', kind: 'photo', title: 'Music circle', description: 'Playing the tambourine.', cover: { icon: 'star', tone: 'purple' }, authorId: 'u_ines', activityId: 'act_music' },
+  { id: 'pf_1', childId: 'c_tomas', date: '2026-09-25', kind: 'photo', title: 'Finger painting', description: '“First painting! He always picked blue.” — Educator Sofia', cover: { icon: 'sun', tone: 'blue', uri: unsplash('1607211851821-8be3cd6146f0') }, authorId: 'u_sofia', activityId: 'act_finger' },
+  { id: 'pf_2', childId: 'c_tomas', date: '2026-09-25', kind: 'video', title: 'Singing time', description: 'Singing the bee song with the room.', cover: { icon: 'video', tone: 'red', uri: unsplash('1788882680471-86ba7f651dac') }, authorId: 'u_sofia', duration: '0:42' },
+  { id: 'pf_3', childId: 'c_tomas', date: '2026-09-24', kind: 'photo', title: 'Sunny morning', description: 'Playing in the garden.', cover: { icon: 'sun', tone: 'honey', uri: unsplash('1598132393715-6538660246fa') }, authorId: 'u_sofia' },
+  { id: 'pf_4', childId: 'c_tomas', date: '2026-09-24', kind: 'artwork', title: 'Colour mix', description: 'Yellow + blue = green!', cover: { icon: 'palette', tone: 'honey', uri: unsplash('1560421683-6856ea585c78') }, authorId: 'u_sofia' },
+  { id: 'pf_5', childId: 'c_tomas', date: '2026-09-22', kind: 'photo', title: 'Star helper', description: 'Helped tidy up the toys.', cover: { icon: 'star', tone: 'green', uri: unsplash('1515488042361-ee00e0ddd4e4') }, authorId: 'u_sofia' },
+  { id: 'pf_6', childId: 'c_tomas', date: '2026-09-18', kind: 'photo', title: 'Hive garden', description: 'Watering the beans.', cover: { icon: 'image', tone: 'green', uri: unsplash('1657664058691-2633847111c4') }, authorId: 'u_sofia', activityId: 'act_garden' },
+  { id: 'pf_7', childId: 'c_tomas', date: '2026-09-15', kind: 'photo', title: 'Big smile', description: 'Story time.', cover: { icon: 'smile', tone: 'blue', uri: unsplash('1576108700272-8d9f86c51273') }, authorId: 'u_sofia' },
+  { id: 'pf_8', childId: 'c_tomas', date: '2026-09-12', kind: 'progress', title: 'First running steps', description: 'Motor skills milestone.', cover: { icon: 'sprout', tone: 'green', uri: unsplash('1532341556711-1c37110eaaac') }, authorId: 'u_sofia' },
+  { id: 'pf_9', childId: 'c_tomas', date: '2026-09-08', kind: 'photo', title: 'Snack time', description: 'Eating fruit on his own.', cover: { icon: 'image', tone: 'red', uri: unsplash('1760267978902-b34c1cc0c0af') }, authorId: 'u_sofia' },
+  { id: 'pf_10', childId: 'c_tomas', date: '2026-08-28', kind: 'artwork', title: 'Hand print', description: 'Summer hand print.', cover: { icon: 'palette', tone: 'purple', uri: unsplash('1537440499989-de5f6b6854de') }, authorId: 'u_sofia' },
+  { id: 'pf_11', childId: 'c_beatriz', date: '2026-09-25', kind: 'photo', title: 'Music circle', description: 'Playing the tambourine.', cover: { icon: 'star', tone: 'purple', uri: unsplash('1774624345051-8dacfc94dea2') }, authorId: 'u_ines', activityId: 'act_music' },
 ];
