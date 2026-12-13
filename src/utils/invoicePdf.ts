@@ -1,5 +1,5 @@
 import { Platform } from 'react-native';
-import { File, Paths } from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 
@@ -40,13 +40,25 @@ export async function generateInvoicePdf(doc: InvoiceDocument) {
   }
 
   const { uri: printedUri } = await Print.printToFileAsync({ html });
-  const pdf = new File(Paths.cache, `${doc.invoice.number.replace(/[^\w-]+/g, '-')}.pdf`);
-  if (pdf.exists) pdf.delete();
-  await new File(printedUri).copy(pdf);
-  const uri = pdf.uri;
 
-  if (await Sharing.isAvailableAsync()) {
-    await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: doc.invoice.number });
+  try {
+    const uri = await copyToAppCache(printedUri, doc.invoice.number);
+    if (await Sharing.isAvailableAsync()) {
+      await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: doc.invoice.number });
+      return uri;
+    }
+  } catch {
+    if (Platform.OS !== 'android') throw new Error('Could not share the PDF.');
   }
-  return uri;
+
+  await Print.printAsync({ html });
+  return printedUri;
+}
+
+async function copyToAppCache(uri: string, name: string) {
+  if (!FileSystem.cacheDirectory) return uri;
+  const target = `${FileSystem.cacheDirectory}${name.replace(/[^\w-]+/g, '-')}.pdf`;
+  await FileSystem.deleteAsync(target, { idempotent: true });
+  await FileSystem.copyAsync({ from: uri, to: target });
+  return target;
 }
